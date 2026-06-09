@@ -1,4 +1,4 @@
-﻿---
+---
 name: atualizar
 description: >
   Varre o projeto e atualiza os arquivos de contexto (`_memoria/empresa.md`, `preferencias.md`,
@@ -26,7 +26,7 @@ Listar:
 Ler os arquivos de contexto e identificar:
 
 - **Em `_memoria/empresa.md`:** lista de clientes / serviços / ferramentas — bate com a realidade do workspace?
-- **Em `_memoria/estrategia.md`:** o foco atual ainda faz sentido (datas, prioridades)?
+- **Em `_memoria/estrategia.md`:** o foco atual ainda faz sentido (datas, prioridades)? E o arquivo tá inchado? — se passar de 100 linhas OU tiver mais de 5 itens concluídos/riscados, incluir na proposta a migração desses itens pro `_memoria/historico.md` (com data de conclusão). Nunca migrar sem aprovação — listar os itens que vão sair.
 - **Em `CLAUDE.md`:** as regras de organização e a estrutura de pastas listada batem com o que existe?
 - **Em `identidade/design-guide.md`:** continua coerente com o que foi gerado nas últimas peças (carrosséis, slides)?
 

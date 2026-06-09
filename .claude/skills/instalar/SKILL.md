@@ -1,4 +1,4 @@
-﻿---
+---
 name: instalar
 description: >
   Instala o MazyOS no negócio do usuário. Entrevista sobre empresa, tom de voz,
@@ -13,6 +13,18 @@ description: >
 Esse é o primeiro comando que o usuário roda depois de clonar o repositório. Não pode falhar e não pode soar burocrático. Trata como conversa de descoberta — pergunta uma coisa por vez, escuta de verdade, não enfileira tudo. O objetivo é o sistema sair daqui sabendo quem é a empresa, como ela fala, e onde tá o atrito do dia a dia.
 
 ## Pré-checagem
+
+### 0. Desconectar do repositório original
+
+A pasta veio de um `git clone` do repositório oficial do MazyOS — o `.git` dela ainda aponta pra `mazzeoia/MazyOS`, onde o usuário não tem permissão de escrita. Verificar:
+
+```bash
+git remote get-url origin
+```
+
+Se o remote contiver `mazzeoia/MazyOS`, apagar a pasta `.git` inteira (isso só desconecta do repositório oficial — nenhum arquivo de trabalho é perdido). A partir daqui o workspace é do usuário; o repositório dele é configurado na pergunta 11 da entrevista ou no primeiro `/salvar`.
+
+Se o remote já apontar pra outro lugar (o usuário já configurou o próprio repo), não mexer.
 
 ### 1. Nome da pasta
 
@@ -72,6 +84,9 @@ Fazer essas perguntas em ordem, esperando a resposta de cada uma antes de seguir
 9. "Tem identidade visual definida ou tá no zero? Se tem, me passa as cores principais e a fonte."
 10. "Tem logo? Se sim, joga o arquivo em `identidade/logo.png` (ou `.svg`) e me confirma."
 
+**Sobre backup:**
+11. "Pra onde vai o backup do seu trabalho no GitHub? Se já tem um repositório, me cola a URL (ex: https://github.com/seu-usuario/seu-negocio.git). Se não tem, sem problema — quando você rodar `/salvar` pela primeira vez eu crio um pra você."
+
 ---
 
 ## Fase 3 — Preenchimento dos arquivos
@@ -96,7 +111,26 @@ Se o usuário forneceu cores/fontes/logo (perguntas 9-10), preencher os campos c
 > "Deixei o `identidade/design-guide.md` em branco. Sempre que você definir uma identidade visual, edita lá — as skills de carrossel, proposta e slide leem esse arquivo antes de criar qualquer visual."
 
 ### `CLAUDE.md`
-Pegar o template correspondente ao perfil escolhido na Fase 1 (`templates/perfis/claude-md-<perfil>.md`), adaptar com o nome do negócio e estrutura de pastas mencionada nas respostas, e sobrescrever o `CLAUDE.md` da raiz.
+Pegar o template correspondente ao perfil escolhido na Fase 1 (`templates/perfis/claude-md-<perfil>.md`), adaptar com o nome do negócio e estrutura de pastas mencionada nas respostas, e **acrescentar ao final** do `CLAUDE.md` da raiz, abaixo de um separador `---`.
+
+**Nunca sobrescrever nem apagar o conteúdo existente do `CLAUDE.md`** — as regras de operação do MazyOS (contexto do negócio, fluxo de trabalho, aprender com correções, manter contexto atualizado, criação de skills) moram lá e precisam continuar valendo.
+
+Ao adaptar o template:
+- Remover o blockquote de instrução do topo ("Molde do CLAUDE.md aplicado a...") — é nota pro instalador, não pro arquivo final
+- Preencher os campos entre colchetes com as respostas da entrevista; o que não foi respondido, deixar como placeholder claro
+- Na estrutura de pastas, listar só as pastas que existem ou que fazem sentido pro que o usuário descreveu
+
+### Repositório do usuário (pergunta 11)
+
+Se o usuário passou a URL do repositório dele:
+
+```bash
+git init
+git branch -M main
+git remote add origin <URL>
+```
+
+(Não fazer commit nem push aqui — isso é papel do `/salvar`.) Se o usuário não tem repositório, não fazer nada: o primeiro `/salvar` cuida de criar.
 
 ---
 
@@ -111,6 +145,7 @@ Mostrar pro usuário o que foi configurado:
 ✓ Foco atual: _memoria/estrategia.md
 ✓ Marca: identidade/design-guide.md  [preenchida | em branco — preencher depois]
 ✓ CLAUDE.md adaptado pro perfil [perfil]
+✓ GitHub: [conectado ao repositório <URL> | será configurado no primeiro /salvar]
 ```
 
 ---

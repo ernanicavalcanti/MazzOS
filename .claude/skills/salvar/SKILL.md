@@ -12,6 +12,20 @@ Skill de uma função só: garantir que o trabalho do usuário está no GitHub. 
 
 ## Workflow
 
+### Trava de segurança (sempre, antes de qualquer coisa)
+
+Se o git já estiver inicializado, conferir o remote:
+
+```bash
+git remote get-url origin
+```
+
+Se apontar pra `mazzeoia/MazyOS` (o repositório oficial do produto), **nunca tentar push**. Significa que o `/instalar` ainda não rodou (ou rodou numa versão antiga). Nesse caso:
+
+1. Avisar: "Essa pasta ainda tá conectada ao repositório oficial do MazyOS, que não é seu. Vou desconectar e configurar o teu repositório."
+2. Apagar a pasta `.git` (só desconecta — nenhum arquivo de trabalho é perdido)
+3. Seguir pro fluxo de "Primeira vez" abaixo
+
 ### Primeira vez (repositório não inicializado)
 
 Detectar com `git rev-parse --is-inside-work-tree`. Se falhar:

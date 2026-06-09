@@ -99,6 +99,58 @@ inteiro, só adicionar ou editar a linha relevante.
 
 ---
 
+## Aviso obrigatório em toda mudança de contexto
+
+Vale pra **qualquer** edição em `_memoria/*`, `identidade/design-guide.md`
+ou nesse próprio `CLAUDE.md`, venha de onde vier (skill, correção,
+migração pro histórico, qualquer fluxo):
+
+**Antes de aplicar**, mostrar o bloco padrão:
+
+```
+📝 Mudança de contexto:
+Arquivo: _memoria/<arquivo>.md
+- [o que sai, se algo sai]
++ [o que entra]
+```
+
+E só aplicar depois do OK do usuário (exceto quando ele acabou de pedir
+a mudança explicitamente nessa mesma mensagem — aí aplicar direto, mas
+mostrar o bloco mesmo assim).
+
+**Depois de aplicar**, confirmar em uma linha: `✓ Memória atualizada: <arquivo>`.
+
+Mudança de contexto silenciosa não existe no MazyOS. Se o usuário não
+viu o bloco, a mudança não aconteceu.
+
+---
+
+## Memória com limite
+
+A memória ativa (`_memoria/empresa.md`, `preferencias.md`, `estrategia.md`)
+é lida em toda conversa — ela precisa ficar enxuta. O que já foi concluído
+não pertence mais a ela.
+
+- **Item concluído migra** de `_memoria/estrategia.md` pra `_memoria/historico.md`
+  (com a data de conclusão).
+- `_memoria/historico.md` **não é lido automaticamente** — só consultar
+  quando o usuário perguntar sobre algo passado.
+- **Gatilho de sugestão:** quando `estrategia.md` passar de 100 linhas OU
+  tiver mais de 5 itens concluídos/riscados, sugerir a migração pro
+  histórico (o `/abrir` e o `/atualizar` fazem essa checagem).
+- **Nunca migrar sem aprovação do usuário.** Sempre mostrar o que vai
+  sair da estratégia antes de mover (usar o bloco padrão de mudança de
+  contexto).
+
+**Como o usuário consulta o histórico:** é só perguntar em linguagem
+natural — "o que já fizemos sobre X?", "quando concluímos Y?", "busca
+no histórico", "me mostra o histórico". Ao receber pergunta sobre algo
+passado que não está na memória ativa, ler `_memoria/historico.md` antes
+de responder "não sei". O arquivo também pode ser aberto direto no
+editor, como qualquer outro.
+
+---
+
 ## Criação de skills
 
 Quando o usuário pedir skill nova:
