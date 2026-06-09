@@ -20,7 +20,7 @@ Se o git já estiver inicializado, conferir o remote:
 git remote get-url origin
 ```
 
-Se apontar pra `mazzeoia/MazyOS` (o repositório oficial do produto), **nunca tentar push**. Significa que o `/instalar` ainda não rodou (ou rodou numa versão antiga). Nesse caso:
+Se apontar pra `ernanicavalcanti/MazzOS` ou `mazzeoia/MazyOS` (repositórios oficiais do produto), **nunca tentar push**. Significa que o `/instalar` ainda não rodou (ou rodou numa versão antiga). Nesse caso:
 
 1. Avisar: "Essa pasta ainda tá conectada ao repositório oficial do MazyOS, que não é seu. Vou desconectar e configurar o teu repositório."
 2. Apagar a pasta `.git` (só desconecta — nenhum arquivo de trabalho é perdido)

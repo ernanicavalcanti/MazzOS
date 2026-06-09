@@ -16,13 +16,13 @@ Esse é o primeiro comando que o usuário roda depois de clonar o repositório. 
 
 ### 0. Desconectar do repositório original
 
-A pasta veio de um `git clone` do repositório oficial do MazyOS — o `.git` dela ainda aponta pra `mazzeoia/MazyOS`, onde o usuário não tem permissão de escrita. Verificar:
+A pasta veio de um `git clone` do repositório oficial do MazyOS — o `.git` dela ainda aponta pro repositório do produto, onde o usuário não tem permissão de escrita. Verificar:
 
 ```bash
 git remote get-url origin
 ```
 
-Se o remote contiver `mazzeoia/MazyOS`, apagar a pasta `.git` inteira (isso só desconecta do repositório oficial — nenhum arquivo de trabalho é perdido). A partir daqui o workspace é do usuário; o repositório dele é configurado na pergunta 11 da entrevista ou no primeiro `/salvar`.
+Se o remote contiver `ernanicavalcanti/MazzOS` ou `mazzeoia/MazyOS` (repositórios oficiais do produto), apagar a pasta `.git` inteira (isso só desconecta do repositório oficial — nenhum arquivo de trabalho é perdido). A partir daqui o workspace é do usuário; o repositório dele é configurado na pergunta 11 da entrevista ou no primeiro `/salvar`.
 
 Se o remote já apontar pra outro lugar (o usuário já configurou o próprio repo), não mexer.
 
